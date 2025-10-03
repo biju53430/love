@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Romantic Page for Sandhya</title>
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<style>
+    /* --- Navbar --- */
+    /* --- Navbar Fix --- */
+#nav {
+    position: fixed;
+    top: 0;
+    left: 0;            /* ensure it starts at left */
+    width: 100%;
+    display: flex;
+    background-color: #ff4da6;
+    position: fixed !important;
+      /* allow wrapping */
+    gap: 0px;          /* reduce gap */
+    
+    z-index: 200;
+      /* include padding in width */
+}
+
+.inner-nav {
+    color: white;
+    font-size: 2.5vh;
+    cursor: pointer;
+    padding: 5px 15px;
+    border-radius: 10px;
+    transition: 0.3s;
+    
+}
+
+.inner-nav:hover { transform: scale(1.1); }
+
+#nav.scrolled {
+    background: rgba(202, 167, 194, 0.4);
+    backdrop-filter: blur(7px);
+}
+
+
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Poppins', sans-serif;
+        background: linear-gradient(120deg, #ff9ccf, #ffd1dc);
+        overflow-x: hidden;
+        position: relative;
+    }
+
+    /* --- Floating Hearts Animation --- */
+    .heart {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: pink;
+        transform: rotate(45deg);
+        animation: float 7s linear infinite;
+        opacity: 0.8;
+        z-index: 1;
+    }
+
+    .heart::before,
+    .heart::after {
+        content: '';
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: pink;
+        border-radius: 50%;
+    }
+
+    .heart::before { top: -10px; left: 0; }
+    .heart::after { left: 10px; top: 0; }
+
+    @keyframes float {
+        0% { transform: translateY(0) rotate(45deg); opacity: 0.8; }
+        50% { opacity: 1; }
+        100% { transform: translateY(-1000px) rotate(45deg); opacity: 0; }
+    }
+
+    /* --- Main Container --- */
+    .container {
+        position: relative;
+        z-index: 10;
+        text-align: center;
+        padding-top: 140px;
+        color: #fff;
+        max-width: 95%;
+        margin: 0 auto;
+    }
+
+    .title {
+        font-family: 'Great Vibes', cursive;
+        font-size: 5em;
+        margin-bottom: 10px;
+        text-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+        animation: fadeIn 2s ease forwards;
+        opacity: 0;
+    }
+
+    .subtitle {
+        font-size: 1.5em;
+        margin-bottom: 30px;
+        animation: fadeIn 3s ease forwards;
+        opacity: 0;
+    }
+
+    /* --- Romantic Message Box --- */
+    .message-box {
+        background: rgba(255, 192, 203, 0.7);
+        padding: 30px;
+        border-radius: 25px;
+        width: 90%;
+        max-width: 500px;
+        margin: auto;
+        box-shadow: 0 8px 15px rgba(0,0,0,0.2);
+        animation: popIn 1s ease forwards;
+        opacity: 0;
+        transform: scale(0.5);
+    }
+
+    .message-box p {
+        font-size: 1.2em;
+        line-height: 1.6;
+        color: #fff;
+    }
+
+    .btn {
+        background: #ff4da6;
+        color: white;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 30px;
+        font-size: 1em;
+        cursor: pointer;
+        margin-top: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        transition: transform 0.3s, background 0.3s;
+    }
+
+    .btn:hover {
+        transform: scale(1.1);
+        background: #ff66b3;
+    }
+
+    /* --- Last Paragraph --- */
+    .paragraph {
+        width: 90%;
+        max-width: 900px;
+        margin: 50px auto;
+    }
+
+    #title {
+        font-family: Georgia, 'Times New Roman', Times, serif;
+        font-weight: 900;
+        background-color: #ff4da6;
+        width: fit-content;
+        border-radius: 20px;
+        text-align: center;
+        margin: 0 auto 20px auto;
+        padding: 10px 20px;
+        animation: fadeIn 3s ease forwards;
+    }
+
+    #paragraph {
+        font-weight: 700;
+        animation: fadeIn 3s ease forwards;
+        opacity: 0;
+        line-height: 1.6;
+        font-size: 2vh;
+        font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        text-align: justify;
+    }
+
+    /* --- Animations --- */
+    @keyframes fadeIn { to { opacity: 1; } }
+    @keyframes popIn { to { opacity: 1; transform: scale(1); } }
+
+    /* --- Responsive Media Queries --- */
+    @media (max-width: 1024px) {
+        .title { font-size: 4em; }
+        .subtitle { font-size: 1.3em; }
+        .message-box { padding: 25px; }
+        .btn { padding: 10px 25px; font-size: 0.95em; }
+        #paragraph { font-size: 1.9vh; }
+    }
+
+    @media (max-width: 768px) {
+        .title { font-size: 3em; }
+        .subtitle { font-size: 1.1em; }
+        .message-box { padding: 20px; }
+        .btn { padding: 10px 20px; font-size: 0.9em; }
+        #paragraph { font-size: 1.8vh; }
+        .container { padding-top: 100px; }
+        #nav { gap: 10px;
+         position: fixed !important; }
+        .inner-nav { font-size: 1.8vh; padding: 6px 10px; }
+    }
+
+    @media (max-width: 480px) {
+        .title { font-size: 2.5em; }
+        .subtitle { font-size: 1em; }
+        .btn { padding: 8px 18px; font-size: 0.85em; }
+        #paragraph { font-size: 1.6vh; }
+        .container { padding-top: 80px; }
+        #nav {
+             gap: 5px;
+             position: fixed !important;
+        
+        }
+        .inner-nav { font-size: 1.5vh; padding: 5px 8px; }
+    }
+</style>
+<body>
+
+<!-- Navbar -->
+<div id="nav">
+    <a href="index.html"><h4 class="inner-nav">Home</h4></a>
+    <a href="gallery.html"><h4 class="inner-nav">Gallery</h4></a>
+    <a href="timeline.html"><h4 class="inner-nav">Timeline</h4></a>
+    <a href="playlist.html"><h4 class="inner-nav">Playlist</h4></a>
+    <a href="message.html"><h4 class="inner-nav">Message</h4></a>
+</div>
+
+<!-- Main Container -->
+<div class="container">
+    <div class="title">For My Love ❤️</div>
+    <div class="subtitle">Just a little message for you, my sweetheart!</div>
+    <div class="message-box" id="msgBox">
+        <p>Hello my love! 💖</p>
+        <p>I just wanted to say you are the most amazing person in my life. You make my heart smile every single day. 🌸</p>
+    </div>
+    <button class="btn" onclick="newMessage()">Read Another</button>
+</div>
+
+<!-- Last Paragraph -->
+<div class="paragraph"> 
+    <h1 id="title">MY LOVE</h1>
+    <p id="paragraph">
+Sandhya, every moment we spend together feels like a chapter of the most beautiful story ever written. Your smile lights up even my darkest days, and your laughter is the melody I want to hear forever. Being with you has taught me what it truly means to love someone deeply and unconditionally. I cherish every memory we’ve created together, from the simplest walks to the quietest conversations, because in each of those moments, I feel closer to you than ever. You are not just my girlfriend—you are my best friend, my safe place, and my heart’s home.
+<br><br>
+There is something magical about the way our souls connect, Sandhya. Even when we are apart, I feel your presence beside me, guiding me, inspiring me, and filling me with warmth. Your love has given me strength and courage I never knew I had, and your kindness and care make me want to be the best version of myself for you every single day. I dream of a future with you where we continue to grow together, supporting each other’s dreams, laughing through challenges, and celebrating life’s small joys hand in hand.
+<br><br>
+Love, to me, is seeing your happiness as my highest priority. Sandhya, I am endlessly fascinated by the way your eyes light up when you talk about your passions, and the way your heart is always open and giving. I want to spend forever learning every little thing about you, understanding your fears, sharing your dreams, and being the person who makes your life as beautiful as you make mine. No words can fully capture the depth of my feelings for you, but I hope every day I show you, through my actions and my care, just how much you mean to me.
+<br><br>
+Every heartbeat whispers your name, Sandhya, and every thought I have carries a trace of your love. I want to build a lifetime of memories with you—traveling to new places, exploring new adventures, and simply enjoying the quiet, ordinary moments that become extraordinary because we are together. You have transformed my life in ways I never imagined possible, and I cannot wait to continue this journey with you, cherishing each day, each smile, and each moment we share. My love for you is infinite, unwavering, and eternally yours.
+    </p>
+</div>
+<h1 style="position: relative; left: 26px; font-size: 3vh;">Thankyou so much kanxii💖</h1>
+
+<script>
+    // Floating hearts
+    function createHeart(){
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.style.left = Math.random() * window.innerWidth + 'px';
+        heart.style.width = heart.style.height = (10 + Math.random() * 20) + 'px';
+        document.body.appendChild(heart);
+        setTimeout(()=> heart.remove(), 9000);
+    }
+    setInterval(createHeart, 1900);
+
+    // Romantic messages array
+    const messages = [
+        "Every moment with you is magical ✨",
+        "You are my sunshine on cloudy days ☀️",
+        "My heart beats for you 💓",
+        "You, Sandhya, are the sunshine that brightens my darkest days. ☀️💖",
+        "You make every day feel like a fairy tale 🌹",
+        "I love you more than words can say ❤️",
+    ];
+
+    function newMessage(){
+        const box = document.getElementById('msgBox');
+        const msg = messages[Math.floor(Math.random()*messages.length)];
+        box.innerHTML = `<p>${msg}</p>`;
+    }
+
+    // Navbar blur on scroll
+    window.addEventListener("scroll", function() {
+        const nav = document.getElementById("nav");
+        if (window.scrollY > 50) {
+            nav.classList.add("scrolled");
+        } else {
+            nav.classList.remove("scrolled");
+        }
+    });
+</script>
+
+</body>
+</html>
